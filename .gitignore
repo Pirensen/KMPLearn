@@ -1,0 +1,49 @@
+# Gradle
+.gradle/
+build/
+*.apk
+*.aar
+*.ap_
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Android
+local.properties
+.DS_Store
+*.jks
+*.keystore
+
+# Build files
+gradle/wrapper/gradle-wrapper.jar
+
+# iOS
+iosApp/Pods/
+iosApp/Podfile.lock
+.xcworkspace/
+*.xcworkspace/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+*.swiftpm/
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# Kotlin/Gradle
+*.kexe
+*.exe
+
+# System files
+.env
+.env.local
+*.log
