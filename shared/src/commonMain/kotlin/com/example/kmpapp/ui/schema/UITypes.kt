@@ -1,6 +1,7 @@
 package com.example.kmpapp.ui.schema
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Contextual
 
 /**
  * 服务器驱动 UI 系统核心类型定义
@@ -202,11 +203,11 @@ data class PropertyBinding(
 data class UIComponent(
     val id: String,
     val type: String,  // 使用 ComponentType 的字符串值
-    val props: Map<String, Any> = emptyMap(),
+    val props: Map<String, @Contextual Any> = emptyMap(),
     val style: UIStyle? = null,
     val children: List<UIComponent> = emptyList(),
     val actions: Map<String, UIAction> = emptyMap(),
-    val data: Map<String, Any>? = null,
+    val data: Map<String, @Contextual Any>? = null,
     val visible: Boolean = true,
     val binding: PropertyBinding? = null,
     val listBinding: ListDataBinding? = null
@@ -220,7 +221,7 @@ data class UIPage(
     val title: String,
     val rootComponent: UIComponent,
     val metadata: PageMetadata? = null,
-    val data: Map<String, Any>? = null
+    val data: Map<String, @Contextual Any>? = null
 )
 
 @Serializable
@@ -246,7 +247,7 @@ data class UIPageResponse(
 data class ListItemsResponse(
     val code: Int,
     val message: String,
-    val items: List<Map<String, Any>> = emptyList(),
+    val items: List<Map<String, @Contextual Any>> = emptyList(),
     val total: Int = 0,
     val hasMore: Boolean = false
 )

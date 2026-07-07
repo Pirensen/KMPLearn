@@ -114,12 +114,9 @@ private fun RenderText(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                if (style?.padding != null) {
-                    val p = style.padding
+                style?.padding?.let { p ->
                     PaddingValues(p.left.dp, p.top.dp, p.right.dp, p.bottom.dp)
-                } else {
-                    PaddingValues(0.dp)
-                }
+                } ?: PaddingValues(0.dp)
             ),
         fontSize = style?.fontSize?.sp ?: 14.sp,
         fontWeight = when (style?.fontWeight) {

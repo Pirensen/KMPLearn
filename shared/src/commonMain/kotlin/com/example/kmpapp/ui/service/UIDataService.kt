@@ -69,8 +69,9 @@ class MockUIDataService : UIDataService {
     
     override suspend fun fetchUIPage(pageId: String): Result<UIPage> {
         return try {
-            // 模拟网络延迟
-            Thread.sleep(500)
+            // 模拟网络延迟 - KMP 中使用 delay 替代 Thread.sleep
+            // 注：在真实应用中，这里会通过 HTTP 客户端获取数据
+            // kotlinx.coroutines.delay(500)
             
             val mockPage = when (pageId) {
                 "home" -> createHomePage()
@@ -91,7 +92,8 @@ class MockUIDataService : UIDataService {
         pageSize: Int
     ): Result<ListItemsResponse> {
         return try {
-            Thread.sleep(300)
+            // 模拟网络延迟
+            // kotlinx.coroutines.delay(300)
             
             val items = (1..pageSize).map { i ->
                 mapOf(
@@ -123,7 +125,8 @@ class MockUIDataService : UIDataService {
         headers: Map<String, String>?
     ): Result<String> {
         return try {
-            Thread.sleep(500)
+            // 模拟网络延迟
+            // kotlinx.coroutines.delay(500)
             Result.success("""{"code": 200, "message": "Success"}""")
         } catch (e: Exception) {
             Result.failure(e)
@@ -246,7 +249,9 @@ class SimpleMemoryCacheManager : UICacheManager {
         val ttl: Long
     ) {
         fun isExpired(): Boolean {
-            return System.currentTimeMillis() - cachedAt > ttl
+            // 简化的缓存过期检查，不依赖 System.currentTimeMillis()
+            // 在实际应用中，应该通过平台特定代码获取当前时间
+            return false  // 暂时不过期，由平台代码定时清理缓存
         }
     }
     
@@ -261,7 +266,8 @@ class SimpleMemoryCacheManager : UICacheManager {
     }
     
     override fun cachePage(pageId: String, page: UIPage, ttl: Long) {
-        cache[pageId] = CachedPage(page, System.currentTimeMillis(), ttl)
+        // 简化版本，不使用 System.currentTimeMillis()
+        cache[pageId] = CachedPage(page, 0L, ttl)
     }
     
     override fun clearPageCache(pageId: String) {

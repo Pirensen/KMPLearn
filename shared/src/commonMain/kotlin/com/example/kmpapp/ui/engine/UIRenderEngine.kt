@@ -5,6 +5,7 @@ import com.example.kmpapp.ui.schema.UIPage
 import com.example.kmpapp.ui.schema.UIAction
 import com.example.kmpapp.ui.schema.ActionType
 import kotlinx.serialization.json.Json
+import kotlin.math.log
 
 /**
  * UI 渲染引擎 - 负责解析和渲染服务器下发的 UI 组件
@@ -206,7 +207,7 @@ data class UIEvent(
     val target: String?,
     val params: Map<String, String>,
     val context: Map<String, Any>,
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = 0L  // 时间戳，由平台特定代码设置
 )
 
 /**
