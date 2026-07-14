@@ -17,12 +17,21 @@ struct ContentView: View {
 					Label("社区", systemImage: "person.2.fill")
 				}
 				.tag(1)
-			
+
+			// SDUI 演示：展示通用渲染器能力
+			NavigationStack {
+				SDUIDemoView()
+			}
+			.tabItem {
+				Label("SDUI", systemImage: "square.grid.3x3.topleft.filled")
+			}
+			.tag(2)
+
 			MineView(viewModel: viewModel)
 				.tabItem {
 					Label("我的", systemImage: "person.fill")
 				}
-				.tag(2)
+				.tag(3)
 		}
 	}
 }

@@ -6,6 +6,8 @@ class AppViewModel: ObservableObject {
     @Published var selectedPost: Post?
     @Published var posts: [Post] = []
     
+    // MARK: - 初始化
+    
     init() {
         loadPosts()
     }
@@ -13,6 +15,8 @@ class AppViewModel: ObservableObject {
     private func loadPosts() {
         posts = PostRepository().getPosts()
     }
+    
+    // MARK: - 基础方法
     
     func selectTab(index: Int) {
         selectedTabIndex = index

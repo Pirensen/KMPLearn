@@ -66,7 +66,7 @@ object PostRepository {
                 title = "网络请求处理",
                 content = "如何正确处理网络请求和错误重试机制...",
                 avatar = "👨",
-                author = "孙七",
+                author = "孙111",
                 timestamp = "10 小时前",
                 likes = 98,
                 comments = 19,

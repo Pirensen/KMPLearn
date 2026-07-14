@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -16,6 +17,7 @@ import com.example.kmpapp.android.viewmodel.AppViewModel
 import com.example.kmpapp.android.ui.screen.HomeScreen
 import com.example.kmpapp.android.ui.screen.CommunityScreen
 import com.example.kmpapp.android.ui.screen.MineScreen
+import com.example.kmpapp.android.ui.screen.SDUIDemoScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,10 +55,16 @@ fun MainApp() {
                     onClick = { viewModel.selectTab(1) }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.Person, contentDescription = "我的") },
-                    label = { Text("我的") },
+                    icon = { Icon(Icons.Default.List, contentDescription = "SDUI") },
+                    label = { Text("SDUI") },
                     selected = viewModel.selectedTabIndex == 2,
                     onClick = { viewModel.selectTab(2) }
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Person, contentDescription = "我的") },
+                    label = { Text("我的") },
+                    selected = viewModel.selectedTabIndex == 3,
+                    onClick = { viewModel.selectTab(3) }
                 )
             }
         }
@@ -72,7 +80,8 @@ fun MainApp() {
                     }
                 )
                 1 -> CommunityScreen(selectedPost = viewModel.selectedPost)
-                2 -> MineScreen(
+                2 -> SDUIDemoScreen()
+                3 -> MineScreen(
                     onLogout = {
                         viewModel.logout()
                     }
